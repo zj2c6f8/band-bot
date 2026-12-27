@@ -1095,19 +1095,21 @@ async def run_js_file(filename, *args):
     else:
         return f"දෝෂයක් ඇතිවිය:\n{stderr.decode('utf-8').strip()}"
 
-async def cmd_script1(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def cmd_script1(update: Update, context: CallbackContext):
     args = context.args
     msg = await update.message.reply_text("⏳ script1.js ක්‍රියාත්මක වෙමින් පවතී...")
     result = await run_js_file("script1.js", *args)
     await msg.edit_text(result)
 
-async def cmd_script2(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+async def cmd_script2(update: Update, context: CallbackContext):
     args = context.args
     msg = await update.message.reply_text("⏳ script2.js ක්‍රියාත්මක වෙමින් පවතී...")
     result = await run_js_file("script2.js", *args)
     await msg.edit_text(result)
 
-async def cmd_script3(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+async def cmd_script3(update: Update, context: CallbackContext):
     args = context.args
     msg = await update.message.reply_text("⏳ script3.js ක්‍රියාත්මක වෙමින් පවතී...")
     result = await run_js_file("script3.js", *args)
