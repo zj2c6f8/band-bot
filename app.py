@@ -1066,7 +1066,10 @@ async def main():
     app.add_handler(CommandHandler("delowner", delowner_command))
     
     app.add_handler(CommandHandler("cancel", cancel_command))
-    
+    app.add_handler(CommandHandler("run1", cmd_script1))
+    app.add_handler(CommandHandler("run2", cmd_script2))
+    app.add_handler(CommandHandler("run3", cmd_script3))
+
     # Handlers for text & photo (Broadcast & Payment Screenshot)
     app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
     app.add_handler(MessageHandler(filters.ALL & ~filters.COMMAND, broadcast_message_handler)) 
@@ -1078,6 +1081,37 @@ async def main():
     await app.start()
     await app.updater.start_polling()
     await asyncio.Event().wait()
+# ===== NODE.JS SCRIPTS RUNNER =====
+async def run_js_file(filename, *args):
+    process = await asyncio.create_subprocess_exec(
+        'node', filename, *args,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE
+    )
+    stdout, stderr = await process.communicate()
+    
+    if process.returncode == 0:
+        return stdout.decode('utf-8').strip() or "සාර්ථකව ක්‍රියාත්මක විය (ප්‍රතිඵලයක් නැත)."
+    else:
+        return f"දෝෂයක් ඇතිවිය:\n{stderr.decode('utf-8').strip()}"
+
+async def cmd_script1(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    msg = await update.message.reply_text("⏳ script1.js ක්‍රියාත්මක වෙමින් පවතී...")
+    result = await run_js_file("script1.js", *args)
+    await msg.edit_text(result)
+
+async def cmd_script2(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    msg = await update.message.reply_text("⏳ script2.js ක්‍රියාත්මක වෙමින් පවතී...")
+    result = await run_js_file("script2.js", *args)
+    await msg.edit_text(result)
+
+async def cmd_script3(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    msg = await update.message.reply_text("⏳ script3.js ක්‍රියාත්මක වෙමින් පවතී...")
+    result = await run_js_file("script3.js", *args)
+    await msg.edit_text(result)
 
 if __name__ == "__main__":
     asyncio.run(main())
