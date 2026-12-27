@@ -5,7 +5,7 @@ const fs = require('fs');
 const targets = fs.readFileSync('targets.txt', 'utf8').split('\n').filter(Boolean);
 
 const API_URL = 'https://waba-api.example.com/v1/messages'; // Replace with your endpoint
-const TOKEN = 'YOUR_ACCESS_TOKEN';
+const TOKEN = 'EAAQUxXbQkEQBTfsaaTZAjOqjBRC1NdBl1ZBJErxsd37z5DmFSooq4weIXqczmWiBqdKhAZCP0lebZA7gQ8MrJE0aIraZCSDUGnz3ZBZANzZAYWaFR4XUEnrHfLkW8S4ZBN05MClx1RUO6AGtBaKhwd9jzGRNkFYkHsiKhcC8ZBZA6tc7EHtPN6c8BjoAcojWQU13NlB83ZCWmgBo7P9M4b22MbXcZAAewtVYuWXJGL9fPcvbwOlZAB4ACwk2MaXuY4jmSXuMBZA1OIVWfyH4imk45KXVYMT58Vq2AZDZD';
 
 async function banUser(targetNumber) {
   try {
