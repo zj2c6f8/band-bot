@@ -1,7 +1,7 @@
 import asyncio
 from whatsapp_web import Client, Message
 
-TARGET_NUMBER = "94771234567"  # ඔබට වාර්තා කිරීමට අවශ්‍ය අංකය මෙහි ඇතුළත් කරන්න (947... වන ආකාරයට)
+TARGET_NUMBER = "94763675782"  # ඔබට වාර්තා කිරීමට අවශ්‍ය අංකය මෙහි ඇතුළත් කරන්න (947... වන ආකාරයට)
 REPORT_COUNT = 100            # වාර්තා කිරීම් ගණන
 
 async def report_target(client: Client, target: str):
